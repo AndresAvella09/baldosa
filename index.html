@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Baldosa, álgebra visual</title>
+    <meta name="claude:search" content="Baldosa es una app interactiva en español para aprender álgebra básica y factorización moviendo piezas: baldosas algebraicas, rectángulos de área, balanzas y un mapa de factores. Tiene lecciones guiadas, un laboratorio libre y ejercicios generados con pistas visuales. Papel cuadriculado, fichas azules, amarillas y verdes, controles de vidrio. También: app de matemáticas, algebra tiles, productos notables, estilo Brilliant." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Aprende álgebra moviendo piezas: ve de dónde salen las fórmulas, explora libremente y practica con pistas visuales." />
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Baldosa" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      // Evita el destello de tema claro antes de cargar la app.
+      try {
+        var t = (JSON.parse(localStorage.getItem('baldosa:v1') || '{}').settings || {}).theme
+        var h = document.documentElement.dataset.theme
+        if (t === 'dark' || ((!t || t === 'auto') && (h ? h === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches))) document.documentElement.setAttribute('data-pizarra', '')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Baldosa necesita JavaScript para mover las piezas.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
