@@ -18,7 +18,11 @@ npm run dev        # desarrollo, en http://localhost:5173
 | `npm run build:single` | Además crea `dist/baldosa.html`, un solo archivo que se abre con doble clic |
 | `npm test` | Pruebas del motor, los generadores, el diagnóstico y las lecciones |
 
-Para instalarla como app en celular o tablet, publica `dist/` en un sitio con HTTPS (Netlify, Vercel, GitHub Pages…) y usa «Añadir a pantalla de inicio».
+## Publicación
+
+Cada cambio en `main` pasa las pruebas y se publica en <https://andresavella09.github.io/baldosa/> con GitHub Actions (`.github/workflows/pages.yml`). Requiere que en *Settings → Pages* la fuente sea **GitHub Actions**.
+
+Para instalarla en celular o tablet, abre esa dirección y usa «Añadir a pantalla de inicio». Después funciona sin conexión.
 
 ## Ideas que sostienen el diseño
 
