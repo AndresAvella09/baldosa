@@ -38,20 +38,17 @@ interface Props {
   fit?: 'box' | 'width'
   onCell?: (r: number, c: number) => void
   seams?: boolean
-  /** Dimensiones fijas del escenario, para que la escala no salte al cambiar medidas. */
-  frame?: [number, number]
 }
 
 /** El rectángulo de toda la app: ancho × alto = suma de sus partes. */
-export function AreaModel({ spec, label, max = 58, gap = 0, fit = 'box', onCell, seams, frame }: Props) {
+export function AreaModel({ spec, label, max = 58, gap = 0, fit = 'box', onCell, seams }: Props) {
   const { cols, rows, cells, hidden, hideCols, hideRows, glow } = spec
   const xs = starts(cols, gap)
   const ys = starts(rows, gap)
-  const w = frame?.[0] ?? sum(cols) + gap * (cols.length - 1)
-  const h = frame?.[1] ?? sum(rows) + gap * (rows.length - 1)
-  const shift: [number, number] | undefined = frame && [(w - sum(cols)) / 2, (h - sum(rows)) / 2]
+  const w = sum(cols) + gap * (cols.length - 1)
+  const h = sum(rows) + gap * (rows.length - 1)
   return (
-    <Stage w={w} h={h} max={max} fit={fit} label={label} shift={shift} pad={[38, 10, spec.approx ? 34 : 8, 54]}>
+    <Stage w={w} h={h} max={max} fit={fit} label={label} pad={[38, 10, spec.approx ? 34 : 8, 54]}>
       {spec.approx && <small className="approx">Esquema: no está a escala</small>}
       {cols.map((c, j) => (
         <Edge key={`c${j}`} side="top" at={xs[j]} len={c.size} tone={c.neg ? 'n' : c.tone} tex={hideCols?.[j] ? '?' : c.tex} />

@@ -16,6 +16,7 @@ import { Icon } from '@/ui/Icon'
 import { sfx } from '@/ui/sound'
 import { Rich, Tex } from '@/ui/Tex'
 import type { SceneProps } from '../types'
+import { commonLayout, FRAME } from './common'
 
 const sg = (n: number) => (n < 0 ? String(n) : `+${n}`)
 const Again = ({ onClick, label = 'Empezar de nuevo' }: { onClick: () => void; label?: string }) => (
@@ -441,24 +442,29 @@ export const HeightScene: FC<SceneProps> = ({ onDone }) => {
 export const CommonScene: FC<SceneProps> = ({ onDone }) => {
   const [n, setN] = useState('1')
   const [v, setV] = useState<'1' | 'x'>('1')
-  const k = Number(n)
-  const letter = v === 'x' ? 'x' : ''
-  const ok = 9 % k === 0 && 6 % k === 0
-  const lead: Term = [k, letter]
-  const inner: Term[] = [[6 / k, letter ? 'x' : 'xx'], [9 / k, letter ? '' : 'x']]
-  const best = k === 3 && v === 'x'
-  const go = (a: string, b: string) => { if (a === '3' && b === 'x') onDone() }
-  const lt = monoTex(...lead)
+  const letter = v === 'x'
+  const { loose, height, pieces: [a, b] } = commonLayout(Number(n), letter)
+  const fits = a.whole && b.whole
+  const go = (k: string, l: string) => { if (k === '3' && l === 'x') onDone() }
+  const note = loose ? 'Elige un número y una letra.'
+    : !fits ? 'Con $2$, el $9$ queda partido: no cabe justo.'
+      : n === '3' && letter ? 'Dentro ya no queda nada en común.'
+        : letter ? '¿Y los números? $6$ y $9$ comparten algo más.' : 'Vas bien. ¿Comparten también alguna letra?'
   return (
     <Scene
-      stage={ok
-        ? <AreaModel spec={{ ...areaOf([lead], inner), cells: [['6x^2', '9x']] }} label="Dos áreas con el mismo alto" frame={[11, 4.8]} />
-        : <div className="empty"><Rich>{`$9x$ no se reparte en ${n} partes iguales.`}</Rich></div>}
-      readout={ok ? <><M>{k === 1 && !letter ? '6x^2+9x' : `6x^2+9x=${lt}\\,(${monoTex(...inner[0])}+${monoTex(...inner[1])})`}</M>
-        <Note>{best ? 'Dentro ya no queda nada en común.' : k === 1 && !letter ? 'Elige un número y una letra.' : v === 'x' ? '¿Y los números? $6$ y $9$ comparten algo más.' : 'Vas bien. ¿Comparten también alguna letra?'}</Note></> : ' '}
+      stage={
+        <Stage w={FRAME.w} h={FRAME.h} max={56} pad={[36, 12, 10, 52]} label={loose ? 'Dos áreas sueltas: 6x² y 9x' : `Las áreas 6x² y 9x con alto ${height}`}>
+          <Edge side="left" at={a.y} off={a.x} len={a.h} tone="ink" tex={height} hidden={loose} />
+          <Edge side="top" at={a.x} off={a.y} len={a.w} tone="a" tex={a.tex} hidden={loose} />
+          <Edge side="top" at={b.x} off={b.y} len={b.w} tone={!b.whole ? 'n' : letter ? 'b' : 'a'} tex={b.tex} hidden={loose} />
+          <Block x={a.x} y={a.y} w={a.w} h={a.h} kind="a2" tex="6x^2" />
+          <Block x={b.x} y={b.y} w={b.w} h={b.h} kind="ab" tex="9x" />
+        </Stage>
+      }
+      readout={<><M>{loose ? '6x^2+9x' : `6x^2+9x=${height}\\,(${a.tex}+${b.tex})`}</M><Note>{note}</Note></>}
       dock={<>
-        <Segmented label="Número común" value={n} onChange={(a) => (setN(a), go(a, v))} options={['1', '2', '3'].map((id) => ({ id, label: id }))} />
-        <Segmented label="Letra común" value={v} onChange={(b) => (setV(b), go(n, b))} options={[{ id: '1', label: 'sin letra' }, { id: 'x', label: <Tex>x</Tex>, aria: 'letra x' }]} />
+        <Segmented label="Número común" value={n} onChange={(k) => (setN(k), go(k, v))} options={['1', '2', '3'].map((id) => ({ id, label: id }))} />
+        <Segmented label="Letra común" value={v} onChange={(l) => (setV(l), go(n, l))} options={[{ id: '1', label: 'sin letra' }, { id: 'x', label: <Tex>x</Tex>, aria: 'letra x' }]} />
       </>}
     />
   )

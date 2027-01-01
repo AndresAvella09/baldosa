@@ -19,7 +19,7 @@ export const chapters: Chapter[] = [
             title: 'Una baldosa de largo desconocido', Scene: trainScene(1, 3, 10, 2),
             text: 'La baldosa {AB|verde} mide $x$: un largo que todavía no conocemos, así que se puede estirar. Las {B|amarillas} miden siempre $1$.',
             goal: 'Estira $x$ hasta que el tren llegue a la bandera del 10.',
-            after: '$x$ no es un misterio raro: es **un número que aún no has mirado**. Aquí resultó ser $7$.',
+            after: '$x$ no es un misterio raro: es **un número que aún no has mirado**. Para llegar a la bandera tenía que ser $7$.',
             tutor: 'Antes de tocar nada, pregunta: «¿cuánto crees que tiene que medir la verde?». Que lo diga primero y lo compruebe después.',
           },
           {
@@ -241,7 +241,7 @@ export const chapters: Chapter[] = [
             title: 'Pruébalo con números', Scene: DiffNumScene,
             text: 'Cambia $a$ y $b$, y compara las dos formas de la figura.',
             goal: 'Consigue una figura de área 21.',
-            after: '$5^2-2^2=25-4=21$, que también es $7\\cdot 3$. Dos caminos, la misma área.',
+            after: 'Con $a=5$ y $b=2$: $25-4=21$, que también es $7\\cdot 3$. Dos caminos, la misma área.',
           },
           {
             title: 'Las franjas se cancelan', Scene: revealScene({ rows: [[1, 'x'], [-3, '']], cols: [[1, 'x'], [3, '']], from: '(x+3)(x-3)', final: 'x^2-9' }),
@@ -276,14 +276,14 @@ export const chapters: Chapter[] = [
             title: 'Dos áreas, un mismo alto', Scene: HeightScene,
             text: 'Las piezas $6x$ y $12$ están pegadas porque tienen el mismo alto. Si subes el alto, se hacen más angostas, pero su área no cambia.',
             goal: 'Encuentra el alto más grande que les quede justo a las dos.',
-            after: '$6x+12=6(x+2)$. Sumar áreas con el mismo alto es tener **un solo rectángulo**.',
+            after: 'El más alto es $6$, así que $6x+12=6(x+2)$. Sumar áreas con el mismo alto es tener **un solo rectángulo**.',
             tutor: 'Prueben el 4 a propósito. ¿Por qué no sirve, si el 12 sí se divide entre 4?',
           },
           {
             title: 'Números y letras', Scene: CommonScene,
-            text: 'En $6x^2+9x$ se comparte un número **y** una letra. Búscalos por separado.',
-            goal: 'Elige lo más grande que compartan.',
-            after: '$3x(2x+3)$. Para saber si terminaste, mira dentro del paréntesis: $2x$ y $3$ ya no comparten nada.',
+            text: 'Ahora las áreas sueltas son $6x^2$ y $9x$. Pueden compartir un número **y** una letra: búscalos por separado.',
+            goal: 'Encuentra el alto más grande que les quede justo a las dos.',
+            after: 'El más alto es $3x$: $6x^2+9x=3x(2x+3)$. Dentro, $2x$ y $3$ ya no comparten nada.',
           },
           {
             title: '¿Del todo?', text: 'Varias respuestas dan el resultado correcto al multiplicar, pero solo una está factorizada por completo.',

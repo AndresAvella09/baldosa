@@ -171,7 +171,8 @@ const MorphLab: FC = () => {
   const [b0, setB] = useState(2)
   const [nums, setNums] = useState(false)
   const [step, setStep] = useState(0)
-  const b = mode === 'mas' ? b0 : Math.min(b0, a - 1)
+  // cada producto admite un b distinto; al cambiar de uno a otro se ajusta al que cabe
+  const b = Math.min(b0, mode === 'mas' ? 4 : a - 1)
   const pick = (m: Mode) => (setMode(m), setStep(0))
   const last = mode === 'menos' ? 4 : 1
   const next = () => {

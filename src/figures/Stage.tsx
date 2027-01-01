@@ -78,7 +78,7 @@ export interface BlockProps {
 }
 
 /** Ancho aproximado de una etiqueta, en caracteres. */
-const texLen = (t: string) => t.replace(/\\(?:AB|[ABN]|cdot|,|;|!|left|right|text)/g, '').replace(/[{}^\\]/g, '').length
+const texLen = (t: string) => (t.startsWith('-') ? 0.6 : 0) + t.replace(/\\(?:AB|[ABN]|cdot|,|;|!|left|right|text)/g, '').replace(/[{}^\\]/g, '').length
 
 export function Block(p: BlockProps) {
   const u = useU()
